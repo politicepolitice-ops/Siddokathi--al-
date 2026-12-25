@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাংলাদেশ আওয়ামীলীগ সিদ্ধকাঠী ইউনিয়ন শাখা</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bn: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+          },
+          colors: {
+            crimson: '#B91C1C',
+            crimsonDark: '#7F1D1D',
+            emeraldOrg: '#15803D',
+            emeraldDark: '#14532D',
+            ivory: '#F8F7F4',
+            ink: '#18181B',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background-color: #F8F7F4;
+      color: #18181B;
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 28s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+    .editorial-rule {
+      border-top: 3px solid #B91C1C;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-ivory text-ink antialiased selection:bg-crimson selection:text-white">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-emeraldDark text-white text-xs sm:text-sm border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          প্রধান কার্যালয়: গোচড়া বাজার, সিদ্ধকাঠী, নলছিটি, ঝালকাঠী
+        </span>
+        <span class="hidden md:inline text-white/40">|</span>
+        <span class="break-all">ইমেইল: siddokathiunionawamileague0gmail.com</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openSearchModal()" class="px-3 py-1 rounded bg-white/10 hover:bg-white/20 transition text-xs font-medium cursor-pointer">
+          অনুসন্ধান
+        </button>
+        <button type="button" onclick="navigateTo('contact')" class="px-3 py-1 rounded bg-crimson hover:bg-red-700 transition text-xs font-medium cursor-pointer">
+          যোগাযোগ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breaking Notice Ticker -->
+  <div class="bg-crimson text-white text-xs sm:text-sm overflow-hidden border-b border-crimsonDark">
+    <div class="flex items-center max-w-7xl mx-auto">
+      <span class="shrink-0 bg-crimsonDark px-3 sm:px-4 py-2 font-bold tracking-wide z-10">
+        জরুরি বিজ্ঞপ্তি
+      </span>
+      <div class="overflow-hidden flex-1 py-2">
+        <div class="ticker-track whitespace-nowrap">
+          <span class="mx-6">বাংলাদেশ আওয়ামীলীগ সিদ্ধকাঠী ইউনিয়ন শাখার সাংগঠনিক কার্যক্রম ও নিয়মিত সভা গোচড়া বাজার কার্যালয়ে অনুষ্ঠিত হয়।</span>
+          <span class="mx-6">•</span>
+          <span class="mx-6">১ নং থেকে ৯ নং ওয়ার্ডের সাংগঠনিক প্রতিবেদন ও দাপ্তরিক নথি সংরক্ষণের কাজ চলমান।</span>
+          <span class="mx-6">•</span>
+          <span class="mx-6">বাংলাদেশ আওয়ামীলীগ সিদ্ধকাঠী ইউনিয়ন শাখার সাংগঠনিক কার্যক্রম ও নিয়মিত সভা গোচড়া বাজার কার্যালয়ে অনুষ্ঠিত হয়।</span>
+          <span class="mx-6">•</span>
+          <span class="mx-6">১ নং থেকে ৯ নং ওয়ার্ডের সাংগঠনিক প্রতিবেদন ও দাপ্তরিক নথি সংরক্ষণের কাজ চলমান।</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header class="bg-white border-b border-zinc-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <!-- Brand / Emblem -->
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group cursor-pointer">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-ivory border border-zinc-200 flex items-center justify-center p-1.5 shadow-sm group-hover:border-crimson transition shrink-0">
+          <!-- Representative SVG Emblem inspired by traditional boat/heritage motif -->
+          <svg viewBox="0 0 64 64" class="w-full h-full" aria-label="প্রতিনিধিত্বমূলক ঐতিহ্যবাহী প্রতীক">
+            <circle cx="32" cy="32" r="29" fill="#15803D" />
+            <circle cx="32" cy="32" r="24" fill="#B91C1C" />
+            <path d="M12 37 Q32 49 52 37 L46 44 Q32 52 18 44 Z" fill="#FDE68A" />
+            <path d="M32 14 L32 37 M32 16 L46 31 L32 33 Z M32 19 L21 32 L32 33 Z" fill="#FFFFFF" stroke="#FEF3C7" stroke-width="1" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-[11px] sm:text-xs font-semibold text-emeraldOrg tracking-wide">
+            নলছিটি, ঝালকাঠী • ইউনিয়ন সাংগঠনিক পোর্টাল
+          </p>
+          <h1 class="text-base sm:text-xl font-bold text-ink leading-tight">
+            বাংলাদেশ আওয়ামীলীগ সিদ্ধকাঠী ইউনিয়ন শাখা
+          </h1>
+          <p class="text-[11px] text-zinc-500 hidden sm:block">
+            প্রতিনিধিত্বমূলক প্রতীক ও দাপ্তরিক তথ্যভাণ্ডার
+          </p>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="প্রধান মেনু">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">হোম</button>
+        <button data-nav="history" onclick="navigateTo('history')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">ইতিহাস ও ঐতিহ্য</button>
+        <button data-nav="committee" onclick="navigateTo('committee')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">কমিটি</button>
+        <button data-nav="activities" onclick="navigateTo('activities')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">কার্যক্রম ও সংবাদ</button>
+        <button data-nav="publications" onclick="navigateTo('publications')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">প্রকাশনা ও ইশতেহার</button>
+        <button data-nav="contact" onclick="navigateTo('contact')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">যোগাযোগ</button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button type="button" onclick="toggleMobileMenu()" aria-label="মেনু খুলুন" class="lg:hidden p-2.5 rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-100 cursor-pointer">
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-zinc-200 bg-white px-4 py-3 space-y-1">
+      <button data-nav="home" onclick="navigateTo('home')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold cursor-pointer">হোম</button>
+      <button data-nav="history" onclick="navigateTo('history')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold cursor-pointer">ইতিহাস ও ঐতিহ্য</button>
+      <button data-nav="committee" onclick="navigateTo('committee')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold cursor-pointer">কমিটি</button>
+      <button data-nav="activities" onclick="navigateTo('activities')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold cursor-pointer">কার্যক্রম ও সংবাদ</button>
+      <button data-nav="publications" onclick="navigateTo('publications')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold cursor-pointer">প্রকাশনা ও ইশতেহার</button>
+      <button data-nav="contact" onclick="navigateTo('contact')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold cursor-pointer">যোগাযোগ</button>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="page-view space-y-10">
+      <!-- Hero Editorial Banner -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-8 bg-gradient-to-br from-crimsonDark via-crimson to-red-800 text-white rounded-2xl p-6 sm:p-10 flex flex-col justify-between shadow-md relative overflow-hidden">
+          <div class="relative z-10 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-semibold">
+              দাপ্তরিক ইউনিয়ন পোর্টাল • নলছিটি, ঝালকাঠী
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold leading-snug">
+              বাংলাদেশ আওয়ামীলীগ সিদ্ধকাঠী ইউনিয়ন শাখা
+            </h2>
+            <p class="text-white/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+              গোচড়া বাজার, সিদ্ধকাঠী, নলছিটি, ঝালকাঠীস্থ প্রধান কার্যালয় থেকে পরিচালিত সাংগঠনিক তথ্য, ঐতিহ্যবাহী কর্মকাণ্ড, প্রকাশনা ও ইউনিয়ন পর্যায়ের বিজ্ঞপ্তির নির্ভরযোগ্য ডিজিটাল সংকলন।
+            </p>
+          </div>
+          <div class="relative z-10 mt-8 flex flex-wrap gap-3">
+            <button type="button" onclick="navigateTo('committee')" class="px-5 py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300 transition cursor-pointer">
+              কমিটি দেখুন
+            </button>
+            <button type="button" onclick="navigateTo('activities')" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/25 transition cursor-pointer">
+              কার্যক্রম ও সংবাদ
+            </button>
+            <button type="button" onclick="navigateTo('contact')" class="px-5 py-2.5 rounded-xl bg-emeraldDark hover:bg-emeraldOrg text-white font-semibold text-sm transition cursor-pointer">
+              কার্যালয়ের ঠিকানা
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Leadership Highlights (ONLY the 3 specified members) -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm flex flex-col justify-between editorial-rule">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold text-ink">নেতৃত্বের পরিচিতি</h3>
+              <button type="button" onclick="navigateTo('committee')" class="text-xs font-semibold text-crimson hover:underline cursor-pointer">
+                সম্পূর্ণ তালিকা →
+              </button>
+            </div>
+            <div id="homeCommitteeList" class="space-y-3"></div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-100 text-xs text-zinc-600 space-y-1">
+            <p><strong class="text-ink">প্রধান কার্যালয়:</strong> গোচড়া বাজার, সিদ্ধকাঠী, নলছিটি, ঝালকাঠী</p>
+            <p class="break-all"><strong class="text-ink">ইমেইল:</strong> siddokathiunionawamileague0gmail.com</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Quick Action Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <button type="button" onclick="navigateTo('history')" class="bg-white hover:border-emeraldOrg border border-zinc-200 rounded-xl p-4 text-left transition shadow-sm cursor-pointer">
+          <span class="text-xs font-bold text-emeraldOrg block mb-1">০১ • ঐতিহ্য</span>
+          <span class="text-sm sm:text-base font-bold text-ink">ইতিহাস ও ঐতিহ্য</span>
+        </button>
+        <button type="button" onclick="navigateTo('committee')" class="bg-white hover:border-crimson border border-zinc-200 rounded-xl p-4 text-left transition shadow-sm cursor-pointer">
+          <span class="text-xs font-bold text-crimson block mb-1">০২ • নেতৃত্ব</span>
+          <span class="text-sm sm:text-base font-bold text-ink">ইউনিয়ন কমিটি</span>
+        </button>
+        <button type="button" onclick="navigateTo('publications')" class="bg-white hover:border-emeraldOrg border border-zinc-200 rounded-xl p-4 text-left transition shadow-sm cursor-pointer">
+          <span class="text-xs font-bold text-emeraldOrg block mb-1">০৩ • নথিপত্র</span>
+          <span class="text-sm sm:text-base font-bold text-ink">প্রকাশনা ও ইশতেহার</span>
+        </button>
+        <button type="button" onclick="openSearchModal()" class="bg-white hover:border-crimson border border-zinc-200 rounded-xl p-4 text-left transition shadow-sm cursor-pointer">
+          <span class="text-xs font-bold text-crimson block mb-1">০৪ • অনুসন্ধান</span>
+          <span class="text-sm sm:text-base font-bold text-ink">তথ্য খুঁজুন</span>
+        </button>
+      </div>
+
+      <!-- Featured News & Activities Grid -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-zinc-200 pb-3">
+          <h3 class="text-xl sm:text-2xl font-bold text-ink">সাম্প্রতিক কার্যক্রম ও সংবাদ</h3>
+          <button type="button" onclick="navigateTo('activities')" class="text-sm font-semibold text-crimson hover:underline cursor-pointer">
+            সকল সংবাদ দেখুন →
+          </button>
+        </div>
+        <div id="homeNewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Union Wards Status Strip (Generic ward numbers only, NO extra names) -->
+      <div class="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-ink">সিদ্ধকাঠী ইউনিয়নের ওয়ার্ডভিত্তিক তথ্যকেন্দ্র</h3>
+            <p class="text-xs sm:text-sm text-zinc-600">সাংগঠনিক যোগাযোগ ও বিজ্ঞপ্তি সমন্বয় (প্রধান কার্যালয়: গোচড়া বাজার)</p>
+          </div>
+          <button type="button" onclick="navigateTo('contact')" class="px-4 py-2 rounded-lg bg-emeraldOrg text-white text-xs sm:text-sm font-semibold hover:bg-emeraldDark transition cursor-pointer">
+            যোগাযোগ পাতা
+          </button>
+        </div>
+        <div id="wardGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== HISTORY VIEW ==================== -->
+    <section id="view-history" class="page-view hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-zinc-200 p-6 sm:p-10 editorial-rule shadow-sm space-y-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-emeraldOrg">ঐতিহাসিক প্রেক্ষাপট</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">ইতিহাস ও ঐতিহ্য</h2>
+        <p class="text-zinc-700 leading-relaxed text-base">
+          নলছিটি উপজেলার অন্তর্গত সিদ্ধকাঠী ইউনিয়ন ঐতিহ্যগতভাবে সামাজিক, সাংস্কৃতিক ও রাজনৈতিক কর্মকাণ্ডের একটি গুরুত্বপূর্ণ কেন্দ্র। গোচড়া বাজারকে ঘিরে গড়ে ওঠা স্থানীয় জনজীবন ও সাংগঠনিক ধারাবাহিকতা এই পোর্টালে সংরক্ষিত রয়েছে।
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+          <div class="bg-ivory rounded-xl p-5 border border-zinc-200">
+            <h3 class="font-bold text-crimson mb-2">সাংগঠনিক ধারাবাহিকতা</h3>
+            <p class="text-sm text-zinc-700 leading-relaxed">
+              ইউনিয়ন পর্যায়ের সভা, দাপ্তরিক নথি এবং গণসংযোগ কার্যক্রম গোচড়া বাজার প্রধান কার্যালয় থেকে সমন্বয় করা হয়।
+            </p>
+          </div>
+          <div class="bg-ivory rounded-xl p-5 border border-zinc-200">
+            <h3 class="font-bold text-emeraldOrg mb-2">সামাজিক সম্প্রীতি</h3>
+            <p class="text-sm text-zinc-700 leading-relaxed">
+              সিদ্ধকাঠী ইউনিয়নের ৯টি ওয়ার্ডে শিক্ষা, কৃষি ও গ্রামীণ অবকাঠামো উন্নয়নে সচেতনতা ও সমন্বয় জোরদার করা হয়।
+            </p>
+          </div>
+          <div class="bg-ivory rounded-xl p-5 border border-zinc-200">
+            <h3 class="font-bold text-ink mb-2">দাপ্তরিক স্বচ্ছতা</h3>
+            <p class="text-sm text-zinc-700 leading-relaxed">
+              বিজ্ঞপ্তি, ইশতেহার ও প্রকাশনাগুলো সহজলভ্য রাখতে এই ডিজিটাল আর্কাইভ নিয়মিত হালনাগাদ করা হয়।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMMITTEE VIEW (STRICTLY 3 NAMES) ==================== -->
+    <section id="view-committee" class="page-view hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-zinc-200 p-6 sm:p-10 editorial-rule shadow-sm space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-crimson">দাপ্তরিক নেতৃত্ব তালিকা</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-1">কমিটি — বাংলাদেশ আওয়ামীলীগ সিদ্ধকাঠী ইউনিয়ন শাখা</h2>
+          </div>
+          <span class="text-xs px-3 py-1.5 rounded-full bg-ivory border border-zinc-200 text-zinc-700 font-medium">
+            মোট অনুমোদিত নাম: ৩ জন
+          </span>
+        </div>
+
+        <div id="committeeCards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITIES & NEWS VIEW ==================== -->
+    <section id="view-activities" class="page-view hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-zinc-200 p-6 sm:p-8 editorial-rule shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-emeraldOrg">আর্কাইভ ও প্রতিবেদন</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ink">কার্যক্রম ও সংবাদ</h2>
+          </div>
+          <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="activitiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PUBLICATIONS VIEW ==================== -->
+    <section id="view-publications" class="page-view hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-zinc-200 p-6 sm:p-10 editorial-rule shadow-sm space-y-6">
+        <span class="text-xs font-bold text-crimson">দস্তাবেজ ও নীতিমালা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink">প্রকাশনা ও ইশতেহার</h2>
+        <div id="publicationsList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT VIEW ==================== -->
+    <section id="view-contact" class="page-view hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-zinc-200 p-6 sm:p-8 editorial-rule shadow-sm space-y-5">
+          <h2 class="text-2xl font-bold text-ink">যোগাযোগ ও কার্যালয়</h2>
+          <div class="space-y-4 text-sm text-zinc-700">
+            <div class="p-4 rounded-xl bg-ivory border border-zinc-200">
+              <p class="text-xs font-bold text-emeraldOrg mb-1">প্রধান কার্যালয়</p>
+              <p class="font-semibold text-ink">গোচড়া বাজার, সিদ্ধকাঠী, নলছিটি, ঝালকাঠী</p>
+            </div>
+            <div class="p-4 rounded-xl bg-ivory border border-zinc-200">
+              <p class="text-xs font-bold text-crimson mb-1">দাপ্তরিক ইমেইল</p>
+              <p class="font-semibold text-ink break-all">siddokathiunionawamileague0gmail.com</p>
+              <button type="button" onclick="copyEmail()" class="mt-3 px-3.5 py-1.5 rounded-lg bg-zinc-900 text-white text-xs font-semibold hover:bg-zinc-700 transition cursor-pointer">
+                ইমেইল কপি করুন
+              </button>
+              <span id="copyStatus" class="ml-2 text-xs font-semibold text-emeraldOrg hidden">কপি হয়েছে!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-zinc-200 p-6 sm:p-8 shadow-sm">
+          <h3 class="text-xl font-bold text-ink mb-4">বার্তা পাঠান</h3>
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div>
+              <label for="senderName" class="block text-sm font-semibold text-zinc-700 mb-1">আপনার নাম</label>
+              <input id="senderName" type="text" required placeholder="নাম লিখুন" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 focus:outline-none focus:border-crimson text-sm" />
+            </div>
+            <div>
+              <label for="senderTopic" class="block text-sm font-semibold text-zinc-700 mb-1">বিষয়</label>
+              <select id="senderTopic" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 focus:outline-none focus:border-crimson text-sm bg-white">
+                <option value="সাংগঠনিক তথ্য">সাংগঠনিক তথ্য</option>
+                <option value="বিজ্ঞপ্তি ও সংবাদ">বিজ্ঞপ্তি ও সংবাদ</option>
+                <option value="কার্যালয় সাক্ষাৎ">কার্যালয় সাক্ষাৎ</option>
+              </select>
+            </div>
+            <div>
+              <label for="senderMessage" class="block text-sm font-semibold text-zinc-700 mb-1">বার্তা</label>
+              <textarea id="senderMessage" rows="4" required placeholder="আপনার বার্তা লিখুন..." class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 focus:outline-none focus:border-crimson text-sm"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-crimson text-white font-bold text-sm hover:bg-crimsonDark transition cursor-pointer">
+              বার্তা জমা দিন
+            </button>
+          </form>
+          <div id="contactFeedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emeraldDark text-sm font-medium"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-950 text-zinc-300 border-t-4 border-crimson mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-2">
+        <h3 class="text-white font-bold text-lg">বাংলাদেশ আওয়ামীলীগ সিদ্ধকাঠী ইউনিয়ন শাখা</h3>
+        <p class="text-sm text-zinc-400">প্রধান কার্যালয়: গোচড়া বাজার, সিদ্ধকাঠী, নলছিটি, ঝালকাঠী</p>
+        <p class="text-sm text-zinc-400 break-all">ইমেইল: siddokathiunionawamileague0gmail.com</p>
+      </div>
+      <div class="space-y-2">
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider">দ্রুত মেনু</h4>
+        <ul class="space-y-1.5 text-sm">
+          <li><button type="button" onclick="navigateTo('home')" class="hover:text-amber-400 transition cursor-pointer">হোম</button></li>
+          <li><button type="button" onclick="navigateTo('history')" class="hover:text-amber-400 transition cursor-pointer">ইতিহাস ও ঐতিহ্য</button></li>
+          <li><button type="button" onclick="navigateTo('committee')" class="hover:text-amber-400 transition cursor-pointer">কমিটি</button></li>
+          <li><button type="button" onclick="navigateTo('activities')" class="hover:text-amber-400 transition cursor-pointer">কার্যক্রম ও সংবাদ</button></li>
+          <li><button type="button" onclick="navigateTo('publications')" class="hover:text-amber-400 transition cursor-pointer">প্রকাশনা ও ইশতেহার</button></li>
+          <li><button type="button" onclick="navigateTo('contact')" class="hover:text-amber-400 transition cursor-pointer">যোগাযোগ</button></li>
+        </ul>
+      </div>
+      <div class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider">নোট</h4>
+        <p>
+          এই পোর্টালে ব্যবহৃত প্রতীকটি একটি প্রতিনিধিত্বমূলক SVG নকশা। কমিটির তালিকায় শুধুমাত্র অনুমোদিত ৩টি নাম প্রদর্শিত হয়েছে।
+        </p>
+      </div>
+    </div>
+    <div class="border-t border-zinc-800 py-4 px-4 text-center text-xs text-zinc-500">
+      বাংলাদেশ আওয়ামীলীগ সিদ্ধকাঠী ইউনিয়ন শাখা • গোচড়া বাজার, সিদ্ধকাঠী, নলছিটি, ঝালকাঠী
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeArticleModal()">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalCategory" class="text-xs font-bold text-crimson"></span>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-ink mt-1"></h3>
+          <p id="modalDate" class="text-xs text-zinc-500 mt-1"></p>
+        </div>
+        <button type="button" onclick="closeArticleModal()" class="p-2 rounded-lg hover:bg-zinc-100 text-zinc-600 cursor-pointer" aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <p id="modalBody" class="text-zinc-700 leading-relaxed text-sm sm:text-base"></p>
+      <div class="pt-4 border-t border-zinc-100 flex justify-end">
+        <button type="button" onclick="closeArticleModal()" class="px-5 py-2 rounded-xl bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-700 cursor-pointer">
+          বন্ধ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-start justify-center p-4 pt-16" onclick="if(event.target===this) closeSearchModal()">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <h3 class="text-lg font-bold text-ink">পোর্টাল অনুসন্ধান</h3>
+        <button type="button" onclick="closeSearchModal()" class="p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-600 cursor-pointer">✕</button>
+      </div>
+      <input id="searchInput" type="text" oninput="runSearch()" placeholder="সংবাদ, কমিটি, ওয়ার্ড বা ঠিকানা লিখুন..." class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 focus:outline-none focus:border-crimson text-sm" />
+      <div id="searchResults" class="space-y-2 max-h-72 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    // STRICT CONSTRAINT: ONLY these 3 committee members exist anywhere on the site.
+    const COMMITTEE_MEMBERS = [
+      {
+        role: 'সভাপতি',
+        name: 'মোঃ সোহরাব হোসেন মাস্টার',
+        badge: '০১',
+        note: 'সিদ্ধকাঠী ইউনিয়ন শাখা • গোচড়া বাজার কার্যালয়',
+      },
+      {
+        role: 'সাধারণ সম্পাদক',
+        name: 'কাজী জেসমিন আক্তার',
+        badge: '০২',
+        note: 'সাংগঠনিক সমন্বয় ও দাপ্তরিক কার্যক্রম',
+      },
+      {
+        role: '১ নং সহ-সভাপতি',
+        name: 'এ.কে.এম শহিদুল ইসলাম পান্নু',
+        badge: '০৩',
+        note: 'ওয়ার্ড পর্যায়ের তদারকি ও জনসংযোগ',
+      },
+    ];
+
+    const ACTIVITIES = [
+      {
+        id: 1,
+        category: 'বিজ্ঞপ্তি',
+        title: 'গোচড়া বাজার প্রধান কার্যালয়ে নিয়মিত সমন্বয় সভা',
+        date: 'ডিসেম্বর ২০২৬',
+        summary: 'ইউনিয়নের সাংগঠনিক নথি হালনাগাদ ও ওয়ার্ড পর্যায়ের প্রতিবেদন সংকলন নিয়ে আলোচনা।',
+        body: 'বাংলাদেশ আওয়ামীলীগ সিদ্ধকাঠী ইউনিয়ন শাখার উদ্যোগে গোচড়া বাজার প্রধান কার্যালয়ে নিয়মিত সমন্বয় সভার প্রস্তুতি ও দাপ্তরিক কার্যক্রম পরিচালিত হচ্ছে। সকল ওয়ার্ডের বিজ্ঞপ্তি ও নথি যথাসময়ে সংরক্ষণের নির্দেশনা দেওয়া হয়েছে।',
+      },
+      {
+        id: 2,
+        category: 'সংবাদ',
+        title: 'সিদ্ধকাঠী ইউনিয়নের ৯টি ওয়ার্ডে সচেতনতামূলক উদ্যোগ',
+        date: 'নভেম্বর ২০২৬',
+        summary: 'পরিচ্ছন্নতা, শিক্ষা সহায়তা ও গ্রামীণ যোগাযোগ বিষয়ে স্থানীয় জনসচেতনতা।',
+        body: 'সিদ্ধকাঠী ইউনিয়নের ১ নং থেকে ৯ নং ওয়ার্ডে সামাজিক সম্প্রীতি, শিক্ষার মানোন্নয়ন এবং দুর্যোগ প্রস্তুতি বিষয়ে স্থানীয় পর্যায়ে সচেতনতামূলক তথ্য প্রচার অব্যাহত রয়েছে।',
+      },
+      {
+        id: 3,
+        category: 'দাপ্তরিক',
+        title: 'ডিজিটাল আর্কাইভ ও প্রকাশনা সংরক্ষণ আপডেট',
+        date: 'অক্টোবর ২০২৬',
+        summary: 'ইশতেহার, বার্ষিক প্রতিবেদন ও ঐতিহাসিক নথিপত্র অনলাইনে সহজলভ্য করা হয়েছে।',
+        body: 'ইউনিয়ন শাখার প্রকাশনা ও ইশতেহার বিভাগে নতুন দাপ্তরিক সারসংক্ষেপ যুক্ত করা হয়েছে, যাতে আগ্রহী নাগরিক ও কর্মীরা সহজেই প্রয়োজনীয় তথ্য দেখতে পারেন।',
+      },
+    ];
+
+    const PUBLICATIONS = [
+      {
+        title: 'সিদ্ধকাঠী ইউনিয়ন সাংগঠনিক ইশতেহার সংক্ষেপ',
+        code: 'প্রকাশনা নং-০১',
+        desc: 'শিক্ষা, কৃষি, স্বাস্থ্য ও গ্রামীণ অবকাঠামো উন্নয়নে ইউনিয়নভিত্তিক অগ্রাধিকারসমূহ।',
+      },
+      {
+        title: 'ওয়ার্ড সমন্বয় ও দাপ্তরিক নির্দেশিকা',
+        code: 'প্রকাশনা নং-০২',
+        desc: '১ নং থেকে ৯ নং ওয়ার্ডের সভা, প্রতিবেদন ও যোগাযোগের নির্ধারিত কাঠামো।',
+      },
+      {
+        title: 'ঐতিহ্য ও জনসেবা আর্কাইভ',
+        code: 'প্রকাশনা নং-০৩',
+        desc: 'নলছিটি ও ঝালকাঠী অঞ্চলের প্রেক্ষাপটে সিদ্ধকাঠীর সামাজিক ইতিহাসের সংকলন।',
+      },
+      {
+        title: 'যোগাযোগ ও কার্যালয় তথ্যপুস্তিকা',
+        code: 'প্রকাশনা নং-০৪',
+        desc: 'গোচড়া বাজার প্রধান কার্যালয়ের ঠিকানা ও ইমেইল (siddokathiunionawamileague0gmail.com)।',
+      },
+    ];
+
+    const WARDS = [
+      '১ নং ওয়ার্ড', '২ নং ওয়ার্ড', '৩ নং ওয়ার্ড',
+      '৪ নং ওয়ার্ড', '৫ নং ওয়ার্ড', '৬ নং ওয়ার্ড',
+      '৭ নং ওয়ার্ড', '৮ নং ওয়ার্ড', '৯ নং ওয়ার্ড',
+    ];
+
+    let activeCategory = 'সব';
+
+    function renderCommittee() {
+      const homeEl = document.getElementById('homeCommitteeList');
+      homeEl.innerHTML = COMMITTEE_MEMBERS.map((m) => `
+        <div class="p-3.5 rounded-xl bg-ivory border border-zinc-200 flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-crimson text-white font-bold text-xs flex items-center justify-center shrink-0">${m.badge}</span>
+          <div>
+            <p class="text-xs font-bold text-emeraldOrg">${m.role}</p>
+            <p class="text-sm font-bold text-ink">${m.name}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const cardsEl = document.getElementById('committeeCards');
+      cardsEl.innerHTML = COMMITTEE_MEMBERS.map((m) => `
+        <div class="rounded-2xl border border-zinc-200 bg-ivory p-6 flex flex-col justify-between shadow-xs">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-crimson text-white text-xs font-bold">${m.role}</span>
+              <span class="text-xs font-bold text-zinc-400">#${m.badge}</span>
+            </div>
+            <h3 class="text-xl font-bold text-ink">${m.name}</h3>
+            <p class="text-sm text-zinc-600">${m.note}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-zinc-200 text-xs text-zinc-500">
+            বাংলাদেশ আওয়ামীলীগ সিদ্ধকাঠী ইউনিয়ন শাখা
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderNews() {
+      const homeGrid = document.getElementById('homeNewsGrid');
+      homeGrid.innerHTML = ACTIVITIES.map((item) => `
+        <article class="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm flex flex-col justify-between hover:border-crimson transition">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-crimson">${item.category}</span>
+              <span class="text-zinc-500">${item.date}</span>
+            </div>
+            <h4 class="text-lg font-bold text-ink leading-snug">${item.title}</h4>
+            <p class="text-sm text-zinc-600 leading-relaxed">${item.summary}</p>
+          </div>
+          <button type="button" onclick="openArticleModal(${item.id})" class="mt-5 text-left text-sm font-bold text-emeraldOrg hover:underline cursor-pointer">
+            বিস্তারিত পড়ুন →
+          </button>
+        </article>
+      `).join('');
+
+      const categories = ['সব', 'বিজ্ঞপ্তি', 'সংবাদ', 'দাপ্তরিক'];
+      const filterEl = document.getElementById('categoryFilters');
+      filterEl.innerHTML = categories.map((cat) => `
+        <button type="button" onclick="setCategory('${cat}')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+          activeCategory === cat ? 'bg-crimson text-white' : 'bg-ivory text-zinc-700 border border-zinc-200 hover:bg-zinc-100'
+        }">${cat}</button>
+      `).join('');
+
+      const filtered = activeCategory === 'সব'
+        ? ACTIVITIES
+        : ACTIVITIES.filter((a) => a.category === activeCategory);
+
+      const actGrid = document.getElementById('activitiesGrid');
+      actGrid.innerHTML = filtered.map((item) => `
+        <article class="bg-ivory rounded-2xl border border-zinc-200 p-6 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-emeraldOrg">${item.category}</span>
+              <span class="text-zinc-500">${item.date}</span>
+            </div>
+            <h3 class="text-lg font-bold text-ink">${item.title}</h3>
+            <p class="text-sm text-zinc-700 leading-relaxed">${item.summary}</p>
+          </div>
+          <button type="button" onclick="openArticleModal(${item.id})" class="mt-5 text-left text-sm font-bold text-crimson hover:underline cursor-pointer">
+            সম্পূর্ণ প্রতিবেদন →
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderNews();
+    }
+
+    function renderPublications() {
+      const el = document.getElementById('publicationsList');
+      el.innerHTML = PUBLICATIONS.map((p) => `
+        <div class="rounded-2xl border border-zinc-200 bg-ivory p-6 space-y-2">
+          <span class="text-xs font-bold text-emeraldOrg">${p.code}</span>
+          <h3 class="text-lg font-bold text-ink">${p.title}</h3>
+          <p class="text-sm text-zinc-700 leading-relaxed">${p.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderWards() {
+      const el = document.getElementById('wardGrid');
+      el.innerHTML = WARDS.map((ward) => `
+        <button type="button" onclick="navigateTo('contact')" class="px-2.5 py-2 rounded-lg bg-ivory hover:bg-crimson hover:text-white border border-zinc-200 text-xs font-semibold text-zinc-800 transition text-center cursor-pointer">
+          ${ward}
+        </button>
+      `).join('');
+    }
+
+    function navigateTo(viewName) {
+      document.querySelectorAll('.page-view').forEach((sec) => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isActive = btn.dataset.nav === viewName;
+        btn.classList.toggle('bg-crimson', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-zinc-700', !isActive);
+        btn.classList.toggle('hover:bg-zinc-100', !isActive);
+      });
+
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (!mobileMenu.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    function openArticleModal(id) {
+      const item = ACTIVITIES.find((a) => a.id === id);
+      if (!item) return;
+      document.getElementById('modalCategory').textContent = item.category;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalDate').textContent = item.date;
+      document.getElementById('modalBody').textContent = item.body;
+      document.getElementById('articleModal').classList.remove('hidden');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('articleModal').classList.add('hidden');
+    }
+
+    function openSearchModal() {
+      document.getElementById('searchModal').classList.remove('hidden');
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      runSearch();
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.add('hidden');
+    }
+
+    function runSearch() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const resultsEl = document.getElementById('searchResults');
+      const entries = [];
+
+      COMMITTEE_MEMBERS.forEach((m) => {
+        entries.push({
+          tag: 'কমিটি',
+          title: `${m.role}: ${m.name}`,
+          action: () => { closeSearchModal(); navigateTo('committee'); },
+        });
+      });
+
+      ACTIVITIES.forEach((a) => {
+        entries.push({
+          tag: a.category,
+          title: a.title,
+          action: () => { closeSearchModal(); openArticleModal(a.id); },
+        });
+      });
+
+      entries.push({
+        tag: 'ঠিকানা',
+        title: 'গোচড়া বাজার, সিদ্ধকাঠী, নলছিটি, ঝালকাঠী',
+        action: () => { closeSearchModal(); navigateTo('contact'); },
+      });
+
+      const matched = q ? entries.filter((e) => e.title.toLowerCase().includes(q) || e.tag.toLowerCase().includes(q)) : entries;
+
+      if (!matched.length) {
+        resultsEl.innerHTML = '<p class="text-sm text-zinc-500 py-3">কোনো ফলাফল পাওয়া যায়নি।</p>';
+        return;
+      }
+
+      resultsEl.innerHTML = matched.map((r, idx) => `
+        <button type="button" data-search-idx="${idx}" class="w-full text-left p-3 rounded-xl bg-ivory hover:bg-zinc-200/70 transition flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-sm font-semibold text-ink">${r.title}</span>
+          <span class="text-xs font-bold text-crimson shrink-0">${r.tag}</span>
+        </button>
+      `).join('');
+
+      resultsEl.querySelectorAll('button').forEach((btn, idx) => {
+        btn.addEventListener('click', matched[idx].action);
+      });
+    }
+
+    function copyEmail() {
+      const email = 'siddokathiunionawamileague0gmail.com';
+      const temp = document.createElement('textarea');
+      temp.value = email;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        const status = document.getElementById('copyStatus');
+        status.classList.remove('hidden');
+        setTimeout(() => status.classList.add('hidden'), 2500);
+      } catch (e) {
+        // Fallback ignored safely
+      }
+      document.body.removeChild(temp);
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const topic = document.getElementById('senderTopic').value;
+      const feedback = document.getElementById('contactFeedback');
+      feedback.textContent = `ধন্যবাদ, ${name}। "${topic}" বিষয়ক আপনার বার্তাটি স্থানীয়ভাবে যাচাই হয়েছে। দাপ্তরিক যোগাযোগের জন্য siddokathiunionawamileague0gmail.com ঠিকানায় ইমেইল করতে পারেন।`;
+      feedback.classList.remove('hidden');
+      event.target.reset();
+    }
+
+    // Initialize portal
+    renderCommittee();
+    renderNews();
+    renderPublications();
+    renderWards();
+    navigateTo('home');
+  </script>
+</body>
+</html>
